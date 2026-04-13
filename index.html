@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered calculator for predicting heat rise in one-component spray polyurethane foams using Joback method and computational thermochemistry">
+    <meta name="keywords" content="polyurethane, heat rise, Joback method, spray foam, thermal safety, Cp estimation">
+    <meta name="author" content="Said El Khezraji, Mohamed Elguif, Mohammed Lahcini">
+    <title>PU Heat Rise Calculator - Professional Thermal Safety Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="navbar-brand">PU Heat Rise Calculator</div>
+            <div class="navbar-links">
+                <a href="#" class="nav-link active" data-page="home">Home</a>
+                <a href="#" class="nav-link" data-page="about">About</a>
+                <a href="https://github.com/yourusername/pu-heat-rise-calculator" target="_blank">GitHub</a>
+            </div>
+        </nav>
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page-content active">
+            <div class="header">
+                <h1>PU Heat Rise Calculator<span class="ai-badge">AI-Powered</span></h1>
+                <p>Advanced computational tool for predictive modeling of exothermic heat rise in one-component polyurethane foam systems with AI-powered thermophysical property estimation</p>
+            </div>
+
+            <div class="toolbar">
+                <input type="text" id="formulationName" placeholder="Enter Formulation Name">
+                <button class="btn btn-success" onclick="saveFormulation()">Save Formulation</button>
+                <button class="btn btn-secondary" onclick="toggleSavedFormulations()">Load Saved</button>
+                <button class="btn btn-secondary" onclick="clearFormulation()">Clear All</button>
+            </div>
+
+            <div class="saved-formulations" id="savedFormulations" style="display: none;">
+                <h3 class="section-title">Saved Formulations</h3>
+                <div id="savedList"></div>
+            </div>
+
+            <div class="main-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Formulation Input</h2>
+                    </div>
+
+                    <h3 class="section-title">Products (Polyols & Chain Extenders)</h3>
+                    <div class="table-wrapper">
+                        <table class="component-table" id="productTable">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Name</th>
+                                    <th style="min-width: 90px;">Type</th>
+                                    <th style="min-width: 70px;">Weight (g)</th>
+                                    <th style="min-width: 80px;">MW (g/mol)</th>
+                                    <th style="min-width: 70px;">Cp (J/g·K)</th>
+                                    <th style="min-width: 140px;">SMILES</th>
+                                    <th style="min-width: 50px;">AI</th>
+                                    <th style="min-width: 40px;">×</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="addProduct()">Add Product</button>
+                    </div>
+
+                    <h3 class="section-title">Isocyanate</h3>
+                    <div class="table-wrapper">
+                        <table class="component-table" id="isocyanateTable">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Name</th>
+                                    <th style="min-width: 70px;">Weight (g)</th>
+                                    <th style="min-width: 80px;">MW (g/mol)</th>
+                                    <th style="min-width: 70px;">Cp (J/g·K)</th>
+                                    <th style="min-width: 140px;">SMILES</th>
+                                    <th style="min-width: 50px;">AI</th>
+                                    <th style="min-width: 40px;">×</th>
+                                </tr>
+                            </thead>
+                            <tbody id="isocyanateBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="addIsocyanate()">Add Isocyanate</button>
+                    </div>
+
+                    <h3 class="section-title">Blowing Agent</h3>
+                    <div class="table-wrapper">
+                        <table class="component-table" id="gasTable">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Name</th>
+                                    <th style="min-width: 70px;">Weight (g)</th>
+                                    <th style="min-width: 80px;">MW (g/mol)</th>
+                                    <th style="min-width: 70px;">Cp (J/g·K)</th>
+                                    <th style="min-width: 140px;">SMILES</th>
+                                    <th style="min-width: 50px;">AI</th>
+                                    <th style="min-width: 40px;">×</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gasBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="addGas()">Add Blowing Agent</button>
+                    </div>
+
+                    <h3 class="section-title">Other Components</h3>
+                    <div class="table-wrapper">
+                        <table class="component-table" id="otherTable">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 120px;">Name</th>
+                                    <th style="min-width: 70px;">Weight (g)</th>
+                                    <th style="min-width: 80px;">MW (g/mol)</th>
+                                    <th style="min-width: 70px;">Cp (J/g·K)</th>
+                                    <th style="min-width: 140px;">SMILES</th>
+                                    <th style="min-width: 50px;">AI</th>
+                                    <th style="min-width: 40px;">×</th>
+                                </tr>
+                            </thead>
+                            <tbody id="otherBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary" onclick="addOther()">Add Component</button>
+                    </div>
+
+                    <button class="btn btn-primary calculate-btn" onclick="calculate()">
+                        Calculate Temperature Rise
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Analysis Results</h2>
+                    </div>
+                    
+                    <div id="resultsContent" class="scroll-container">
+                        <div class="empty-state">
+                            <h3>Ready for Analysis</h3>
+                            <p>Enter your formulation components and click Calculate to begin thermal safety assessment</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page-content">
+            <div class="about-container">
+                <div class="header">
+                    <h1>About This Research Tool</h1>
+                    <p>Computational-experimental framework for thermal safety analysis in polyurethane foam systems</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>Research Publication</h2>
+                    <p><strong>Title:</strong> Predictive Modeling of Heat Rise in One-Component Spray Polyurethane Foams: A Combined Computational and Experimental Study</p>
+                    <p><strong>Status:</strong> Manuscript Under Peer Review</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>Authors</h2>
+                    <div class="author-grid">
+                        <div class="author-card">
+                            <h4>Said El Khezraji</h4>
+                            <p class="affiliation">Corresponding Author<br>IMED-Lab, Cadi Ayyad University</p>
+                            <p class="email">📧 <a href="mailto:Saidelkhezraji@gmail.com">Saidelkhezraji@gmail.com</a></p>
+                        </div>
+                        <div class="author-card">
+                            <h4>Mohamed Elguif</h4>
+                            <p class="affiliation">IMED-Lab, Cadi Ayyad University</p>
+                        </div>
+                        <div class="author-card">
+                            <h4>Rana Mohie Eldin</h4>
+                            <p class="affiliation">Washington University<br>Saint Louis, Missouri, USA</p>
+                        </div>
+                        <div class="author-card">
+                            <h4>Mohammed Lahcini</h4>
+                            <p class="affiliation">IMED-Lab, Cadi Ayyad University<br>Mohammed VI Polytechnic University</p>
+                        </div>
+                    </div>
+
+                    <div class="affiliation-list">
+                        <p><strong>¹</strong> IMED-Lab, Faculty of Sciences and Techniques, Cadi Ayyad University, Avenue Abdelkrim Elkhattabi, B.P 549, Marrakech 40000, Morocco</p>
+                        <p><strong>²</strong> Washington University, Saint Louis, Missouri 63108, USA</p>
+                        <p><strong>³</strong> Mohammed VI Polytechnic University, Lot 660, Hay Moulay Rachid, Ben Guerir 43150, Morocco</p>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h2>Methodology</h2>
+                    <p>The tool calculates adiabatic temperature rise (ΔT) using a validated four-step computational algorithm combined with Joback group contribution method for AI-powered specific heat capacity estimation.</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>Open Source</h2>
+                    <p>This tool is released as open-source software under the MIT License to promote transparency, reproducibility, and advancement in polyurethane safety research.</p>
+                    <p style="margin-top: 15px;"><a href="https://github.com/yourusername/pu-heat-rise-calculator" target="_blank" style="color: var(--primary-light); font-weight: 600;">View on GitHub →</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>PU Heat Rise Calculator</strong> | Version 1.0.0 | MIT License</p>
+            <p>© 2025 Said El Khezraji, Mohamed Elguif, Rana Mohie Eldin, Mohammed Lahcini</p>
+            <p>IMED-Lab, Cadi Ayyad University | Mohammed VI Polytechnic University</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
